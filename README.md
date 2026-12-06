@@ -2,7 +2,7 @@
 
 **Machine Learning Engineer · Data Engineer · Python Backend**
 
-I build machine learning and data systems that turn real-world problems into deployable software: model, API, container, deployment, load test, retraining path. Seven built, two answering live requests in production.
+I build machine learning and data systems that turn real-world problems into deployable software: model, API, container, deployment, load test, retraining path. Seven built, two answering live requests in production, and one rebuilt as a working product, not yet launched: **[AegisVeritas](https://www.mwaaniasam.com/aegisveritas/)**, LPO verification for Kenyan lenders.
 
 **Open to work:** machine learning engineer, data engineer and Python backend roles, full-time or contract. Remote, on site, or relocation, anywhere in the world.
 
@@ -18,7 +18,7 @@ BSc Software Engineering (Machine Learning), African Leadership University, 2024
 |---|---|
 | **Machine learning engineer** | A calibrated LightGBM evidence engine (calibration error 0.010) whose releases go live only if they beat the baseline and the current model · CoffeeGuard: 98.8% accuracy, served with FastAPI in Docker, zero failed requests under load · 17th of 1,651 on Zindi |
 | **Data engineer** | 144,097 contract records joined to 12,441 ownership links in PostgreSQL and Neo4j by a one-command pipeline that records checksums and the code commit for every run · 5GB of telemetry ingested in under 3GB of memory · Data engineering internship at Hello Tractor |
-| **Backend engineer, Python** | FastAPI with JWT auth, roles, PostgreSQL row-level security and a hash-chained audit log, behind a Next.js app · 701 automated tests, none failing · a pre-award tender check that answers in a median 0.07 seconds |
+| **Backend engineer, Python** | FastAPI with JWT and passkey auth, roles, PostgreSQL row-level security, API keys, signed webhooks, Paystack billing and a hash-chained audit log, behind a Next.js app · 803 backend test functions and 80 browser tests · a pre-award tender check that answers in a median 0.07 seconds |
 
 ---
 
@@ -26,7 +26,7 @@ BSc Software Engineering (Machine Learning), African Leadership University, 2024
 
 | Project | What it is | Result | Evidence |
 |---|---|---|---|
-| **AegisVeritas** | Finds bidders in Kenyan public procurement that look independent but are linked to each other or to a debarred party. My capstone, final report November 2026 | Pre-registered: average precision 0.146 against 0.067 for Adamic-Adar in Kenya; AUC 0.85 against 0.57 in Estonia; 701 automated tests, none failing; usability score 74/100 | [Case study](https://www.mwaaniasam.com/aegisveritas/) · [Walkthrough](https://youtu.be/SblPPkS1bBg) |
+| **AegisVeritas** | A working product I built alone, not yet launched: checks a government LPO against 121,870 published Kenyan awards before a lender finances it, shows who owns the supplier, and monitors borrowers daily. Began as my capstone (November 2026) | Proof run on 600 LPOs from 200 real contracts: 96% of genuine LPOs accepted, no forged LPO passed as a clean match. Capstone, pre-registered: average precision 0.146 against 0.067 in Kenya; AUC 0.85 against 0.57 in Estonia | [Product page](https://www.mwaaniasam.com/aegisveritas/) · [Capstone walkthrough](https://youtu.be/SblPPkS1bBg) |
 | **Multilingual Health QA** | Health question answering in five African languages: dense retrieval with per-language answer selection | **Zindi final rank 17th of 1,651.** Public score 0.6908, 41% above the TF-IDF baseline, 44 logged experiments | [Case study](https://www.mwaaniasam.com/health-qa/) · [Source](https://github.com/mwaniasam/multilingual-health-qa) |
 | **CoffeeGuard** | Coffee leaf disease classifier: MobileNetV2, FastAPI, Streamlit, Docker, Locust | 98.80% accuracy, 98.36% macro F1 on 58,549 images; zero failed requests at 50 concurrent users | [Source](https://github.com/mwaniasam/MLOPs_summative) · [Live](https://coffeeguard-hwhq.onrender.com) |
 | **Maize Yield Prediction** | Random Forest regression API and Flutter app for Nigerian smallholder farms | Live on Render. R² 0.2372 against a mean-predictor baseline; the limitations are documented | [Source](https://github.com/mwaniasam/ML-MobileApp_Linear-regression) · [Live API](https://ml-mobileapp-linear-regression.onrender.com/docs) |
@@ -44,11 +44,11 @@ Agritech platform connecting smallholder farmers with tractor owners across Afri
 
 ---
 
-## Research and AegisVeritas
+## Research behind AegisVeritas
 
 **Uncovering Hidden Supplier Links in Kenyan Public Procurement: A Graph-Based Machine Learning Approach** · Capstone, 2026 · Supervisor: Kevin Sebineza
 
-**[Read the AegisVeritas case study →](https://www.mwaaniasam.com/aegisveritas/)**
+**[See AegisVeritas, the product and the research →](https://www.mwaaniasam.com/aegisveritas/)**
 
 - **Problem:** supplier screening matches bidders by name against debarment and sanctions lists. A debarred party can return through a related company with an unrelated name, and two "competing" bidders can share one owner.
 - **What changed:** the proposal's graph neural network did not beat a size-only baseline on the 18 confirmed Kenyan cases. So the question became "are these two firms under one control?", where Kenyan awards disclose 12,441 ownership links to learn from.
@@ -60,7 +60,7 @@ Agritech platform connecting smallholder farmers with tractor owners across Afri
   - Two tests failed, and are reported in full. Every number was rerun on a clean database after submission.
 - **System:** FastAPI, PostgreSQL with row-level security, Neo4j, Celery and Redis, a Next.js app and a SHA-256 hash-chained audit log. 687 of 701 tests passed and none failed, 80 of 80 browser tests across Chromium, Firefox and WebKit, and Lighthouse accessibility 100 on all 8 pages. Under load it served 1,500 clients at once with no failed requests, within the 2-second target up to 300. Not on the open internet: invited evaluators reach it through Cloudflare Access, and a person always decides.
 - **Evaluation:** ten users finished 39 of 40 tasks and gave a mean usability score of 74 out of 100 (published average 68). One practitioner took part, against a target of 12 to 15, so this is early feedback (ALU ethics approval SEPT26-BEL-070).
-- **Status:** final report submitted November 2026. [Technical report (PDF)](https://www.mwaaniasam.com/aegisveritas/AegisVeritas_Technical_Report.pdf).
+- **Status:** final report submitted November 2026. [Technical report (PDF)](https://www.mwaaniasam.com/aegisveritas/AegisVeritas_Technical_Report.pdf). The engine now powers the related-supplier leads in AegisVeritas, where the retrained live model finds 28 linked pairs in its top 100, against 10 for Adamic-Adar.
 
 ---
 
